@@ -2,374 +2,161 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>PvP Gaming — Lade…</title>
+<title>Tanga Klatschen</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    width: 100%; height: 100%; overflow: hidden;
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    color: #fff;
-    background: #14161a;
-    background-image:
-      radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.12), transparent 55%),
-      linear-gradient(180deg, #111317 0%, #14161a 50%, #0f1115 100%);
-  }
-  .wrap {
-    width: 100%; height: 100%;
-    padding: 58px 76px;
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #131211; color: #f3efe6; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+.big { font-family: Impact, "Arial Narrow", "Segoe UI", sans-serif; font-weight: 400; }
+.mono { font-family: Consolas, "Courier New", monospace; }
 
-  /* Kopf */
-  .top {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    padding-bottom: 24px;
-  }
-  .brand h1 {
-    font-size: 40px; font-weight: 700; letter-spacing: 0.3px; line-height: 1.08;
-  }
-  .brand .sub {
-    margin-top: 6px; font-size: 14px; color: rgba(235, 235, 245, 0.56);
-    letter-spacing: 0.4px;
-  }
-  .top-id {
-    text-align: right;
-    font-family: Consolas, "Courier New", monospace;
-  }
-  .top-id .lbl {
-    font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase;
-    color: rgba(235, 235, 245, 0.45); margin-bottom: 4px;
-    font-family: "Segoe UI", Roboto, Arial, sans-serif;
-  }
-  .top-id .val {
-    font-size: 18px; font-weight: 600; color: #f8fafc;
-  }
+#glow { position: absolute; right: -20vh; top: -20vh; width: 110vh; height: 110vh; background: radial-gradient(circle, rgba(246,178,0,.16), rgba(246,178,0,0) 65%); }
+#name { position: absolute; left: 6vw; top: 7vh; font-size: 4.4vh; letter-spacing: .02em; }
+#mode { position: absolute; left: 6vw; top: 13vh; font-size: 1.9vh; color: #a59f92; }
 
-  /* Timeline Mitte */
-  .mid {
-    display: flex; flex-direction: column; align-items: center; gap: 34px;
-    width: 100%; max-width: 1080px; margin: 0 auto;
-  }
-  .timeline {
-    width: 100%;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .step {
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-    min-width: 84px;
-  }
-  .dot {
-    width: 24px; height: 24px; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.14);
-    border: 2px solid rgba(255, 255, 255, 0.22);
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  }
-  .step .slabel {
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 14px; font-weight: 600; letter-spacing: 0.6px;
-    color: rgba(235, 235, 245, 0.40);
-    transition: color 0.3s ease;
-  }
-  .step.done .dot {
-    background: #34d399;
-    border-color: #34d399;
-    box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
-  }
-  .step.done .slabel {
-    color: #d1fae5;
-  }
-  .step.active .dot {
-    background: #3b82f6;
-    border-color: #93c5fd;
-    box-shadow: 0 0 18px rgba(59, 130, 246, 0.72);
-  }
-  .step.active .slabel {
-    color: #ffffff;
-  }
-  .line {
-    flex: 1; height: 3px;
-    background: rgba(255, 255, 255, 0.12);
-    margin: 0 8px 28px 8px;
-    overflow: hidden;
-    position: relative;
-  }
-  .line .fill {
-    width: 0%; height: 100%;
-    background: #34d399;
-    transition: width 0.35s ease, background 0.35s ease;
-  }
-  .line.active .fill {
-    width: 55%;
-    background: linear-gradient(90deg, #34d399, #3b82f6);
-  }
-  .line.done .fill {
-    width: 100%;
-    background: #34d399;
-  }
+#fact { position: absolute; left: 6vw; top: 27vh; width: 50vw; transition: opacity .35s, transform .35s; }
+#fact.out { opacity: 0; transform: translateX(-2vw); }
+#lead { font-size: 2.6vh; color: #f6b200; font-weight: 600; margin-bottom: 1.6vh; }
+#text { font-size: 6.6vh; line-height: 1.12; }
+#text.long { font-size: 5.4vh; }
+#punch { margin-top: 2.6vh; font-size: 2.7vh; line-height: 1.4; color: #cfc8ba; }
 
-  .status-box {
-    width: 100%; max-width: 720px; text-align: center;
-  }
-  #status {
-    font-size: 18px; font-weight: 600; color: #f1f5f9;
-  }
-  #file {
-    margin-top: 8px; font-size: 13px;
-    font-family: Consolas, "Courier New", monospace;
-    color: rgba(235, 235, 245, 0.46);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .subbar {
-    width: 100%; height: 4px; margin-top: 16px;
-    background: rgba(255, 255, 255, 0.09); overflow: hidden;
-  }
-  #subfill {
-    width: 4%; height: 100%;
-    background: linear-gradient(90deg, #34d399, #3b82f6);
-    transition: width 0.25s ease;
-  }
+#card { position: absolute; right: 7vw; top: 21vh; width: 50vh; height: 31.5vh; border-radius: 2vh; background: #f3efe6; color: #1a1917; overflow: hidden; transform: rotate(4deg); box-shadow: 0 3vh 7vh rgba(0,0,0,.55); animation: sway 7s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(2.4deg) translateY(-1vh); } }
+#band { position: absolute; left: 0; right: 0; top: 0; height: 7.4vh; background: #f6b200; }
+#band div { position: absolute; left: 2.6vh; top: 1.3vh; font-size: 3.5vh; }
+#level { position: absolute; right: 2.6vh; top: 9.6vh; font-size: 9vh; line-height: 1; color: #c9331f; }
+#idlabel { position: absolute; left: 2.6vh; top: 10vh; font-size: 1.7vh; color: #6d675c; }
+#sid { position: absolute; left: 2.6vh; top: 12.4vh; font-size: 2.7vh; font-weight: 700; white-space: nowrap; }
+#sid64 { position: absolute; left: 2.6vh; top: 16.4vh; font-size: 1.8vh; color: #6d675c; }
+#bars { position: absolute; left: 2.6vh; right: 2.6vh; bottom: 2.4vh; height: 7vh; overflow: hidden; white-space: nowrap; font-size: 0; }
+#bars i { display: inline-block; height: 100%; background: #1a1917; }
 
-  /* Tasten-Hinweise */
-  .tips {
-    display: flex; gap: 18px; justify-content: center; margin-top: 6px;
-    font-size: 13px; color: rgba(235, 235, 245, 0.62);
-  }
-  .tips span b {
-    font-family: Consolas, "Courier New", monospace;
-    color: #93c5fd; margin-right: 6px;
-    background: rgba(59, 130, 246, 0.14);
-    padding: 2px 7px; border-radius: 3px;
-  }
+#keys { position: absolute; right: 7vw; top: 61vh; width: 50vh; font-size: 1.9vh; line-height: 3.9vh; color: #cfc8ba; }
+#keys b { display: inline-block; min-width: 6vh; margin-right: 1.4vh; padding: 0 1vh; line-height: 3vh; text-align: center; border-radius: .6vh; background: #2b2926; color: #f3efe6; font-weight: 600; }
 
-  /* Fuss */
-  .bottom {
-    display: flex; justify-content: space-between; align-items: center; gap: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    padding-top: 22px;
-    font-family: Consolas, "Courier New", monospace;
-    font-size: 15px;
-    color: rgba(235, 235, 245, 0.68);
-  }
-  .bottom .right {
-    display: flex; align-items: center; gap: 14px;
-  }
-  .bottom .sep {
-    color: rgba(255, 255, 255, 0.25);
-  }
-  #pct {
-    color: #60a5fa; font-weight: 700; min-width: 46px; text-align: right;
-  }
+#status { position: absolute; left: 6vw; bottom: 13.4vh; font-size: 2.2vh; font-weight: 600; }
+#file { position: absolute; left: 6vw; bottom: 10.4vh; width: 60vw; font-size: 1.6vh; color: #8b8578; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pct { position: absolute; right: 7vw; bottom: 9.6vh; font-size: 7vh; line-height: 1; }
+#track { position: absolute; left: 0; right: 0; bottom: 0; height: 5.4vh; background: #24221f; }
+#fill { width: 3%; height: 100%; transition: width .4s; background-color: #f6b200; background-image: repeating-linear-gradient(-45deg, #f6b200 0, #f6b200 3vh, #1a1917 3vh, #1a1917 6vh); background-size: 8.485vh 8.485vh; animation: run 1.6s linear infinite; }
+@keyframes run { from { background-position: 0 0; } to { background-position: 8.485vh 0; } }
+@media (max-aspect-ratio: 3/2) { #fact { width: 42vw; } #text { font-size: 5.2vh; } #text.long { font-size: 4.2vh; } #punch { font-size: 2.4vh; } }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <h1 id="servername">PvP Gaming</h1>
-        <div class="sub">Team Deathmatch &amp; 1 gegen 1</div>
-      </div>
-      <div class="top-id">
-        <div class="lbl">SteamID</div>
-        <div class="val" id="steamid32">Wird erkannt…</div>
-      </div>
-    </div>
+<div id="glow"></div>
+<div id="name" class="big">Tanga Klatschen</div>
+<div id="mode">PvP auf <span id="map">der nächsten Map</span></div>
 
-    <div class="mid">
-      <div class="timeline">
-        <div class="step active" id="st0"><div class="dot"></div><div class="slabel">Info</div></div>
-        <div class="line" id="ln0"><div class="fill"></div></div>
-        <div class="step" id="st1"><div class="dot"></div><div class="slabel">Map</div></div>
-        <div class="line" id="ln1"><div class="fill"></div></div>
-        <div class="step" id="st2"><div class="dot"></div><div class="slabel">Addons</div></div>
-        <div class="line" id="ln2"><div class="fill"></div></div>
-        <div class="step" id="st3"><div class="dot"></div><div class="slabel">Lua</div></div>
-        <div class="line" id="ln3"><div class="fill"></div></div>
-        <div class="step" id="st4"><div class="dot"></div><div class="slabel">Start</div></div>
-      </div>
+<div id="fact"><div id="lead">Wusstest du, dass …</div><div id="text" class="big"></div><div id="punch"></div></div>
 
-      <div class="status-box">
-        <div id="status">Verbinde mit Server…</div>
-        <div class="subbar"><div id="subfill"></div></div>
-        <div id="file">&nbsp;</div>
-      </div>
+<div id="card">
+  <div id="band"><div class="big">ZUGANGSKARTE</div></div>
+  <div id="idlabel">SteamID</div>
+  <div id="sid" class="mono">wird erkannt …</div>
+  <div id="sid64" class="mono"></div>
+  <div id="level" class="big">5</div>
+  <div id="bars"></div>
+</div>
+<div id="keys"><b>F6</b>Job, Ausrüstung und Match<br><b>C</b>Aufsätze für deine Waffe<br><b>TAB</b>Punktestand</div>
 
-      <div class="tips">
-        <span><b>F6</b>Menü, Job &amp; Ausrüstung</span>
-        <span><b>TAB</b>Scoreboard</span>
-        <span><b>C</b>Aufsätze</span>
-      </div>
-    </div>
+<div id="status">Verbinde mit dem Server …</div>
+<div id="file" class="mono"></div>
+<div id="pct" class="big">0 %</div>
+<div id="track"><div id="fill"></div></div>
 
-    <div class="bottom">
-      <div id="steamid64">SteamID64: –</div>
-      <div class="right">
-        <span id="mapname">Lade…</span>
-        <span class="sep">·</span>
-        <span id="maxplayers">–</span>
-        <span class="sep">·</span>
-        <span id="gamemode">Sandbox</span>
-        <span class="sep">·</span>
-        <span id="pct">0 %</span>
-      </div>
-    </div>
-  </div>
-
+<script src="fakten.js"></script>
 <script>
-  var totalFiles = 0;
-  var neededFiles = 0;
-  var currentStep = 0;
-  var currentPct = 0;
+// Alles in ES5, damit es auch im aelteren Browser von GMod laeuft.
+function el(id) { return document.getElementById(id); }
 
-  function setStep(idx) {
-    if (idx < currentStep) return;
-    currentStep = idx;
-    for (var i = 0; i < 5; i++) {
-      var st = document.getElementById("st" + i);
-      if (i < idx) st.className = "step done";
-      else if (i === idx) st.className = "step active";
-      else st.className = "step";
-    }
-    for (var j = 0; j < 4; j++) {
-      var ln = document.getElementById("ln" + j);
-      if (j < idx - 1) ln.className = "line done";
-      else if (j === idx - 1) ln.className = "line active";
-      else ln.className = "line";
-    }
+// ---- Funfacts: gemischt, jeder kommt einmal dran, dann wird neu gelost
+var stapel = [], letzter = "";
+function nextFact() {
+  if (!stapel.length) {
+    stapel = alleFakten();
+    for (var j = stapel.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), t = stapel[j]; stapel[j] = stapel[k]; stapel[k] = t; }
+    if (stapel[stapel.length - 1][0] === letzter) stapel.unshift(stapel.pop());
   }
+  showFact(stapel.pop());
+}
+function showFact(f) {
+  letzter = f[0];
+  el("text").textContent = f[0];
+  el("text").className = f[0].length > 70 ? "big long" : "big";
+  el("punch").textContent = f[1];
+}
+setInterval(function () {
+  el("fact").className = "out";
+  setTimeout(function () { nextFact(); el("fact").className = ""; }, 380);
+}, 7000);
 
-  function setProgress(pct) {
-    pct = Math.max(currentPct, Math.max(0, Math.min(100, Math.round(pct))));
-    currentPct = pct;
-    document.getElementById("pct").textContent = pct + " %";
-    document.getElementById("subfill").style.width = pct + "%";
+// ---- SteamID: 64-Bit-Zahl ohne BigInt umrechnen
+function to32(id) {
+  var a = id.split(""), b = "76561197960265728".split(""), out = "", borrow = 0, i;
+  if (id.length !== 17 || id < "76561197960265728") return "";
+  for (i = 16; i >= 0; i--) {
+    var d = a[i] - borrow - b[i];
+    borrow = d < 0 ? 1 : 0;
+    out = (d < 0 ? d + 10 : d) + out;
   }
-
-  // Exakte ES5-Dezimalsubtraktion (funktioniert auch in aelterem GMod-CEF ohne BigInt).
-  function subDecimal(a, b) {
-    var i = a.length - 1;
-    var j = b.length - 1;
-    var borrow = 0;
-    var out = "";
-    while (i >= 0) {
-      var da = a.charCodeAt(i) - 48 - borrow;
-      var db = j >= 0 ? b.charCodeAt(j) - 48 : 0;
-      if (da < db) {
-        da += 10;
-        borrow = 1;
-      } else {
-        borrow = 0;
-      }
-      out = String(da - db) + out;
-      i--;
-      j--;
-    }
-    return out.replace(/^0+/, "") || "0";
+  var n = parseInt(out, 10); // hoechstens rund 4 Milliarden, passt genau
+  return "STEAM_0:" + (n % 2) + ":" + Math.floor(n / 2);
+}
+function setId(raw) {
+  raw = String(raw || "").replace(/\D/g, "");
+  var id = to32(raw);
+  if (!id) return;
+  el("sid").textContent = id;
+  el("sid64").textContent = raw;
+  bars(raw);
+}
+function bars(seed) {
+  var html = "";
+  for (var r = 0; r < 4; r++) for (var i = 0; i < seed.length; i++) {
+    var n = +seed.charAt(i);
+    html += '<i style="width:' + (0.2 + (n % 4) * 0.16) + 'vh;margin-right:' + (0.22 + ((n + r) % 3) * 0.16) + 'vh"></i>';
   }
+  el("bars").innerHTML = html;
+}
+bars("76561197960265728");
 
-  function divBy2(numStr) {
-    var rem = 0;
-    var out = "";
-    for (var i = 0; i < numStr.length; i++) {
-      var cur = rem * 10 + (numStr.charCodeAt(i) - 48);
-      var q = Math.floor(cur / 2);
-      rem = cur % 2;
-      if (out !== "" || q !== 0) out += String(q);
-    }
-    return { q: out || "0", r: rem };
-  }
+// ---- Fortschritt
+var total = 0, best = 0;
+function progress(p) {
+  best = Math.max(best, Math.min(100, Math.round(p)));
+  el("fill").style.width = Math.max(3, best) + "%";
+  el("pct").textContent = best + " %";
+}
+function setMap(m) { if (m) el("map").textContent = m; }
 
-  function steam64ToSteam32(id64) {
-    var clean = String(id64 || "").replace(/\D/g, "");
-    if (clean.length < 16) return "";
-    var base = "76561197960265728";
-    if (clean.length < base.length || (clean.length === base.length && clean < base)) return "";
-    return "STEAM_0:" + divBy2(subDecimal(clean, base)).r + ":" + divBy2(subDecimal(clean, base)).q;
-  }
+// Diese Funktionen ruft GMod selbst auf.
+function GameDetails(server, url, map, maxplayers, steamid) {
+  if (server) el("name").textContent = server;
+  setMap(map); setId(steamid);
+}
+function SetFilesTotal(n) { total = Number(n) || 0; }
+function SetFilesNeeded(n) { if (total > 0) progress(10 + (total - n) / total * 75); }
+function DownloadingFile(f) { el("status").textContent = "Lade Dateien …"; el("file").textContent = f; }
+function SetStatusChanged(s) {
+  var t = String(s), l = t.toLowerCase();
+  if (l.indexOf("workshop") >= 0) { t = "Lade Addons aus dem Workshop …"; progress(20); }
+  else if (l.indexOf("client info") >= 0) { t = "Gleich geht es los …"; progress(97); }
+  else if (l.indexOf("lua") >= 0) { t = "Starte die Addons …"; progress(90); }
+  else if (l.indexOf("server info") >= 0) { t = "Frage den Server ab …"; progress(8); }
+  el("status").textContent = t; el("file").textContent = s;
+}
 
-  function applySteamID(raw) {
-    if (!raw) return;
-    var s = String(raw);
-    if (s.indexOf("STEAM_") === 0) {
-      document.getElementById("steamid32").textContent = s;
-      return;
-    }
-    var clean = s.replace(/\D/g, "");
-    if (clean.length >= 16) {
-      document.getElementById("steamid64").textContent = "SteamID64: " + clean;
-      var s32 = steam64ToSteam32(clean);
-      document.getElementById("steamid32").textContent = s32 || clean;
-    }
-  }
-
-  function getQueryParam(name) {
-    var q = window.location.search.substring(1).split("&");
-    for (var i = 0; i < q.length; i++) {
-      var kv = q[i].split("=");
-      if (decodeURIComponent(kv[0] || "") === name) {
-        return decodeURIComponent((kv[1] || "").replace(/\+/g, " "));
-      }
-    }
-    return "";
-  }
-
-  // Fallback fuer URL-Parameter (?steamid=%s&mapname=%m)
-  var qpSteam = getQueryParam("steamid");
-  var qpMap = getQueryParam("mapname");
-  if (qpSteam) applySteamID(qpSteam);
-  if (qpMap) document.getElementById("mapname").textContent = qpMap;
-
-  function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
-    if (servername) document.getElementById("servername").textContent = servername;
-    if (mapname)    document.getElementById("mapname").textContent = mapname;
-    if (maxplayers) document.getElementById("maxplayers").textContent = maxplayers + " Plätze";
-    if (gamemode)   document.getElementById("gamemode").textContent = gamemode;
-    if (steamid)    applySteamID(steamid);
-    setStep(0);
-    setProgress(8);
-  }
-
-  function SetFilesTotal(total) {
-    totalFiles = total || 0;
-  }
-
-  function SetFilesNeeded(needed) {
-    neededFiles = needed || 0;
-    if (totalFiles > 0) {
-      setProgress(25 + ((totalFiles - neededFiles) / totalFiles) * 55);
-    }
-  }
-
-  function DownloadingFile(fileName) {
-    document.getElementById("file").textContent = "Lade Datei: " + fileName;
-    if (String(fileName).toLowerCase().indexOf("maps/") !== -1) setStep(1);
-    else setStep(2);
-    if (totalFiles > 0 && neededFiles > 0) {
-      neededFiles = Math.max(0, neededFiles - 1);
-      setProgress(25 + ((totalFiles - neededFiles) / totalFiles) * 55);
-    }
-  }
-
-  function SetStatusChanged(status) {
-    document.getElementById("status").textContent = status;
-    var s = String(status || "").toLowerCase();
-    if (s.indexOf("retrieving") !== -1 || s.indexOf("server info") !== -1 || s.indexOf("auth") !== -1) {
-      setStep(0);
-      setProgress(10);
-    } else if (s.indexOf("map") !== -1 || s.indexOf("resources") !== -1) {
-      setStep(1);
-      setProgress(28);
-    } else if (s.indexOf("workshop") !== -1 || s.indexOf("mounting") !== -1 || s.indexOf("download") !== -1) {
-      setStep(2);
-      setProgress(52);
-    } else if (s.indexOf("lua") !== -1 || s.indexOf("script") !== -1 || s.indexOf("client info") !== -1) {
-      setStep(3);
-      setProgress(86);
-    } else if (s.indexOf("starting") !== -1 || s.indexOf("spawning") !== -1 || s.indexOf("done") !== -1) {
-      setStep(4);
-      setProgress(98);
-    }
-  }
+// Aus der Adresse: ?steamid=…&mapname=…
+var q = location.search.slice(1).split("&");
+for (var i = 0; i < q.length; i++) {
+  var kv = q[i].split("=");
+  try { var v = decodeURIComponent(kv[1] || ""); } catch (e) { continue; }
+  if (kv[0] === "steamid") setId(v);
+  if (kv[0] === "s") leseZahlen(v);
+  if (kv[0] === "mapname" && v.indexOf("%") < 0) setMap(v);
+}
+nextFact();
 </script>
 </body>
 </html>
