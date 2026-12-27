@@ -34,12 +34,11 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #131211; c
 #keys { position: absolute; right: 7vw; top: 61vh; width: 50vh; font-size: 1.9vh; line-height: 3.9vh; color: #cfc8ba; }
 #keys b { display: inline-block; min-width: 6vh; margin-right: 1.4vh; padding: 0 1vh; line-height: 3vh; text-align: center; border-radius: .6vh; background: #2b2926; color: #f3efe6; font-weight: 600; }
 
-#status { position: absolute; left: 6vw; bottom: 13.4vh; font-size: 2.2vh; font-weight: 600; }
-#file { position: absolute; left: 6vw; bottom: 10.4vh; width: 60vw; font-size: 1.6vh; color: #8b8578; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#pct { position: absolute; right: 7vw; bottom: 9.6vh; font-size: 7vh; line-height: 1; }
-#track { position: absolute; left: 0; right: 0; bottom: 0; height: 5.4vh; background: #24221f; }
-#fill { width: 3%; height: 100%; transition: width .4s; background-color: #f6b200; background-image: repeating-linear-gradient(-45deg, #f6b200 0, #f6b200 3vh, #1a1917 3vh, #1a1917 6vh); background-size: 8.485vh 8.485vh; animation: run 1.6s linear infinite; }
-@keyframes run { from { background-position: 0 0; } to { background-position: 8.485vh 0; } }
+#status { position: absolute; left: 6vw; bottom: 11.4vh; font-size: 2.2vh; font-weight: 600; }
+#file { position: absolute; left: 6vw; bottom: 8.6vh; width: 60vw; font-size: 1.6vh; color: #8b8578; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#pct { position: absolute; right: 7vw; bottom: 8.4vh; font-size: 4.4vh; line-height: 1; }
+#track { position: absolute; left: 6vw; right: 7vw; bottom: 6vh; height: .6vh; border-radius: .3vh; background: #2b2926; overflow: hidden; }
+#fill { width: 3%; height: 100%; border-radius: .3vh; background: #f6b200; transition: width .4s; }
 @media (max-aspect-ratio: 3/2) { #fact { width: 42vw; } #text { font-size: 5.2vh; } #text.long { font-size: 4.2vh; } #punch { font-size: 2.4vh; } }
 </style>
 </head>
