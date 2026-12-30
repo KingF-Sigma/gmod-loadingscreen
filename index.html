@@ -10,13 +10,10 @@
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
     color: #fff;
     background: #14161a;
-    background-image:
-      radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.12), transparent 55%),
-      linear-gradient(180deg, #111317 0%, #14161a 50%, #0f1115 100%);
   }
   .wrap {
     width: 100%; height: 100%;
-    padding: 58px 76px;
+    padding: 44px 76px;
     display: flex; flex-direction: column; justify-content: space-between;
   }
 
@@ -46,16 +43,22 @@
     font-size: 18px; font-weight: 600; color: #f8fafc;
   }
 
-  /* Funfacts */
-  .fact { text-align: center; min-height: 140px; transition: opacity 0.35s ease; }
-  .fact.out { opacity: 0; }
-  .fact .lead { font-size: 14px; color: #60a5fa; margin-bottom: 10px; }
-  .fact #text { font-size: 30px; font-weight: 700; line-height: 1.25; }
-  .fact #punch { margin-top: 10px; font-size: 17px; color: rgba(235, 235, 245, 0.62); }
+  /* Bestenliste */
+  .board { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .board th {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: rgba(235, 235, 245, 0.45); padding: 0 14px 8px; text-align: right;
+  }
+  .board td {
+    font-size: 17px; padding: 7px 14px; text-align: right;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .board th:first-child, .board td:first-child { text-align: left; }
+  .board td:first-child { font-weight: 600; }
 
   /* Timeline Mitte */
   .mid {
-    display: flex; flex-direction: column; align-items: center; gap: 34px;
+    display: flex; flex-direction: column; align-items: center; gap: 30px;
     width: 100%; max-width: 1080px; margin: 0 auto;
   }
   .timeline {
@@ -81,7 +84,6 @@
   .step.done .dot {
     background: #34d399;
     border-color: #34d399;
-    box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
   }
   .step.done .slabel {
     color: #d1fae5;
@@ -89,7 +91,6 @@
   .step.active .dot {
     background: #3b82f6;
     border-color: #93c5fd;
-    box-shadow: 0 0 18px rgba(59, 130, 246, 0.72);
   }
   .step.active .slabel {
     color: #ffffff;
@@ -108,7 +109,7 @@
   }
   .line.active .fill {
     width: 55%;
-    background: linear-gradient(90deg, #34d399, #3b82f6);
+    background: #3b82f6;
   }
   .line.done .fill {
     width: 100%;
@@ -133,7 +134,7 @@
   }
   #subfill {
     width: 4%; height: 100%;
-    background: linear-gradient(90deg, #34d399, #3b82f6);
+    background: #3b82f6;
     transition: width 0.25s ease;
   }
 
@@ -183,7 +184,10 @@
     </div>
 
     <div class="mid">
-      <div class="fact" id="fact"><div class="lead">Wusstest du, dass …</div><div id="text"></div><div id="punch"></div></div>
+      <table class="board">
+        <thead><tr><th>Spieler</th><th>Kills</th><th>Tode</th><th>K/D</th><th>Headshots</th><th>Spielzeit</th></tr></thead>
+        <tbody id="board"></tbody>
+      </table>
 
       <div class="timeline">
         <div class="step active" id="st0"><div class="dot"></div><div class="slabel">Info</div></div>
@@ -224,27 +228,49 @@
     </div>
   </div>
 
-<script src="fakten.js"></script>
 <script>
   function el(id) { return document.getElementById(id); }
-var stapel = [], letzter = "";
-function nextFact() {
-  if (!stapel.length) {
-    stapel = alleFakten();
-    for (var j = stapel.length - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)), t = stapel[j]; stapel[j] = stapel[k]; stapel[k] = t; }
-    if (stapel[stapel.length - 1][0] === letzter) stapel.unshift(stapel.pop());
+
+  // Die Zahlen schickt der Server mit (sv_loading.lua im PvP-Addon), gleiche Reihenfolge wie hier.
+  // k Kills, d Tode, h Headshots, m Minuten. Startwerte vom 27.12.2026.
+  var LEUTE = [
+    { name: "Kanyeglazer267", k: 182, d: 133, h: 87, m: 189 },
+    { name: "ECHO", k: 270, d: 324, h: 104, m: 335 },
+    { name: "Lapago", k: 138, d: 170, h: 28, m: 324 },
+    { name: "cabrio", k: 22, d: 42, h: 8, m: 54 },
+    { name: "Lionchino", k: 105, d: 139, h: 27, m: 173 },
+    { name: "F", k: 263, d: 337, h: 82, m: 685 }
+  ];
+
+  // Je Person "kills.tode.headshots.schaden.besuche.minuten" in Basis 36, mit "-" getrennt.
+  function leseZahlen(text) {
+    var teile = String(text || "").split("-");
+    if (teile.length === 7) teile.splice(3, 1); // Serverstand bis v10.6, bis zum naechsten Neustart
+    if (teile.length !== LEUTE.length) return;
+    for (var i = 0; i < teile.length; i++) {
+      var z = teile[i].split("."), w = [];
+      for (var n = 0; n < 6; n++) w.push(parseInt(z[n], 36));
+      if (z.length !== 6 || w.some(isNaN)) continue;
+      var p = LEUTE[i]; p.k = w[0]; p.d = w[1]; p.h = w[2]; p.m = w[5];
+    }
   }
-  showFact(stapel.pop());
-}
-function showFact(f) {
-  letzter = f[0];
-  el("text").textContent = f[0];
-  el("punch").textContent = f[1];
-}
-setInterval(function () {
-  el("fact").className = "fact out";
-  setTimeout(function () { nextFact(); el("fact").className = "fact"; }, 380);
-}, 7000);
+
+  function zahl(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, "."); }
+
+  function zeigeListe() {
+    var liste = LEUTE.slice().sort(function (a, b) { return b.k - a.k; });
+    for (var i = 0; i < liste.length; i++) {
+      var p = liste[i], tr = document.createElement("tr");
+      var werte = [p.name, zahl(p.k), zahl(p.d), (p.k / Math.max(1, p.d)).toFixed(2).replace(".", ","), zahl(p.h),
+        p.m < 60 ? p.m + " min" : Math.floor(p.m / 60) + " h " + (p.m % 60) + " min"];
+      for (var n = 0; n < werte.length; n++) {
+        var td = document.createElement("td");
+        td.textContent = werte[n];
+        tr.appendChild(td);
+      }
+      el("board").appendChild(tr);
+    }
+  }
 
   var totalFiles = 0;
   var neededFiles = 0;
@@ -348,7 +374,7 @@ setInterval(function () {
   var qpMap = getQueryParam("mapname");
   if (qpSteam) applySteamID(qpSteam);
   leseZahlen(getQueryParam("s"));
-  nextFact();
+  zeigeListe();
   if (qpMap) document.getElementById("mapname").textContent = qpMap;
 
   function GameDetails(servername, serverurl, mapname, maxplayers, steamid, gamemode) {
