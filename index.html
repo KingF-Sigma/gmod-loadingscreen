@@ -24,7 +24,19 @@
   function SetFilesNeeded(n) { if (gesamt > 0) setze((gesamt - n) / gesamt); }
   function DownloadingFile() {}
   function SetStatusChanged(s) { if (/client info|sending/i.test(s)) setze(1); }
-  function GameDetails() {}
+  /* Musik nur fuer bestimmte Leute (SteamID64) */
+  var MUSIK = { "76561199238624369": "kirk.ogg" };
+  var spielt = null;
+  function musik(steamid) {
+    if (spielt || !MUSIK.hasOwnProperty(steamid)) return;
+    spielt = new Audio(MUSIK[steamid]);
+    spielt.loop = true;
+    spielt.volume = 0.3;
+    spielt.play();
+  }
+  function GameDetails(servername, serverurl, mapname, maxplayers, steamid) { musik(steamid); }
+  var m = /[?&]steamid=(\d+)/.exec(location.search);
+  if (m) musik(m[1]);
 </script>
 </body>
 </html>
