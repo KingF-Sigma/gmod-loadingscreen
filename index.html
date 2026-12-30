@@ -24,14 +24,27 @@
   function SetFilesNeeded(n) { if (gesamt > 0) setze((gesamt - n) / gesamt); }
   function DownloadingFile() {}
   function SetStatusChanged(s) { if (/client info|sending/i.test(s)) setze(1); }
-  /* Musik nur fuer bestimmte Leute (SteamID64) */
-  var MUSIK = { "76561199238624369": "kirk.ogg" };
+  /* Musik nur fuer bestimmte Leute (SteamID64), Lieder nacheinander */
+  var MUSIK = { "76561199238624369": ["kirk.ogg", "sexy.ogg", "burger.ogg", "kueken.ogg"],
+    "76561199423137077": ["tanzalarm.ogg"] };
+  /* Chance pro Beitritt; wer hier fehlt, hoert immer */
+  var CHANCE = { "76561199423137077": 0.1 };
+  var gewuerfelt = {};
   var spielt = null;
   function musik(steamid) {
     if (spielt || !MUSIK.hasOwnProperty(steamid)) return;
-    spielt = new Audio(MUSIK[steamid]);
-    spielt.loop = true;
-    spielt.volume = 0.3;
+    if (CHANCE.hasOwnProperty(steamid)) {
+      if (!gewuerfelt.hasOwnProperty(steamid)) gewuerfelt[steamid] = Math.random() < CHANCE[steamid];
+      if (!gewuerfelt[steamid]) return;
+    }
+    var lieder = MUSIK[steamid], nr = 0;
+    spielt = new Audio(lieder[0]);
+    spielt.volume = 1;
+    spielt.onended = function () {
+      nr = (nr + 1) % lieder.length;
+      spielt.src = lieder[nr];
+      spielt.play();
+    };
     spielt.play();
   }
   function GameDetails(servername, serverurl, mapname, maxplayers, steamid) { musik(steamid); }
